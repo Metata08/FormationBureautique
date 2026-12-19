@@ -1,0 +1,40 @@
+\documentclass[a4paper,landscape]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{navy}{HTML}{0D4F82}
+\definecolor{vert}{HTML}{5D9B10}
+\definecolor{vertclair}{HTML}{8DC63F}
+\definecolor{gris}{HTML}{3A4256}
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay,every node/.style={align=center}]
+  % Cadres
+  \draw[navy,line width=3pt] ([shift={(10mm,10mm)}]current page.south west) rectangle ([shift={(-10mm,-10mm)}]current page.north east);
+  \draw[vertclair,line width=1pt] ([shift={(13mm,13mm)}]current page.south west) rectangle ([shift={(-13mm,-13mm)}]current page.north east);
+  % Logo
+  \node[anchor=north] at ([yshift=90mm]current page.center) {\includegraphics[trim=210 275 210 275,clip,width=4.6cm]{logo.png}};
+  % Titre
+  \node[text=navy] at ([yshift=39mm]current page.center) {\fontsize{25}{28}\selectfont\bfseries\textls[120]{ATTESTATION DE FIN DE FORMATION}};
+  \draw[vertclair,line width=1.5pt] ([shift={(-25mm,32mm)}]current page.center) -- ([shift={(25mm,32mm)}]current page.center);
+  \node[text=gris] at ([yshift=20mm]current page.center) {\Large MG4TECH atteste que};
+  % Nom
+  \node[text=navy] at ([yshift=4mm]current page.center) {\fontsize{36}{40}\selectfont\bfseries <<NOM>>};
+  \draw[vert,line width=1pt] ([shift={(-90mm,-6mm)}]current page.center) -- ([shift={(90mm,-6mm)}]current page.center);
+  % Texte
+  \node[text=gris,text width=225mm] at ([yshift=-24mm]current page.center) {\Large a suivi la formation en ligne «~\textbf{<<FORMATION>>}~», du <<DEBUT>> au <<FIN>>, soit <<HEURES>>~heures de formation, et a réalisé l’évaluation finale.};
+  % Bas gauche : lieu, date, numéro
+  \node[text=gris,anchor=south west,align=left] at ([shift={(28mm,22mm)}]current page.south west) {Fait à <<LIEU>>, le <<FIN>>\\[1mm]\footnotesize N°~<<NUMERO>>};
+  % Bas droite : signature
+  \node[text=gris,anchor=south east,align=center] at ([shift={(-28mm,22mm)}]current page.south east) {Le formateur\\[11mm]\rule{55mm}{0.4pt}\\[0.5mm]\textbf{<<FORMATEUR>>}};
+  % Bas centre : contact
+  \node[text=navy,anchor=south] at ([yshift=17mm]current page.south) {\footnotesize\textbf{MG4TECH}~·~<<CONTACT>>};
+\end{tikzpicture}
+\end{document}

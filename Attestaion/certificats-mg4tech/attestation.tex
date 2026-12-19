@@ -1,0 +1,79 @@
+\documentclass[a4paper,landscape]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage[margin=0pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usetikzlibrary{decorations.text,calc}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{navy}{HTML}{0D4F82}
+\definecolor{vert}{HTML}{5D9B10}
+\definecolor{vertclair}{HTML}{8DC63F}
+\definecolor{or}{HTML}{B8912F}
+\definecolor{gris}{HTML}{3A4256}
+\definecolor{papier}{HTML}{FFFFFF}
+\pagecolor{papier}
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay,every node/.style={align=center}]
+  % Filigrane
+  \node[opacity=0.035] at ([yshift=-6mm]current page.center) {\includegraphics[trim=210 275 210 275,clip,width=170mm]{logo.png}};
+  % Triple cadre
+  \draw[navy,line width=3.5pt] ([shift={(8mm,8mm)}]current page.south west) rectangle ([shift={(-8mm,-8mm)}]current page.north east);
+  \draw[or,line width=0.8pt] ([shift={(11.5mm,11.5mm)}]current page.south west) rectangle ([shift={(-11.5mm,-11.5mm)}]current page.north east);
+  \draw[navy,line width=0.4pt] ([shift={(13.5mm,13.5mm)}]current page.south west) rectangle ([shift={(-13.5mm,-13.5mm)}]current page.north east);
+  % Angles
+  \foreach \c/\sx/\sy in {south west/1/1, south east/-1/1, north west/1/-1, north east/-1/-1}{
+    \pgfmathsetmacro{\dx}{\sx*8}\pgfmathsetmacro{\dy}{\sy*8}
+    \pgfmathsetmacro{\ex}{\sx*26}\pgfmathsetmacro{\ey}{\sy*26}
+    \fill[navy] ([shift={(\dx mm,\dy mm)}]current page.\c) -- ++(\ex mm,0) -- ++(-\ex mm,\ey mm) -- cycle;
+    \draw[or,line width=0.8pt] ([shift={(\dx mm,\dy mm)}]current page.\c) ++(\ex mm+2.2mm*\sx,0) -- ++(-\ex mm-2.2mm*\sx,\ey mm+2.2mm*\sy);
+  }
+  % Logo
+  \node[anchor=north] at ([yshift=88mm]current page.center) {\includegraphics[trim=210 275 210 275,clip,width=3.9cm]{logo.png}};
+  % Titre
+  \node[text=navy] at ([yshift=51mm]current page.center) {\fontsize{25}{28}\selectfont\textls[140]{\scshape attestation de fin de formation}};
+  \draw[or,line width=0.8pt] ([shift={(-45mm,43mm)}]current page.center) -- ([shift={(-4mm,43mm)}]current page.center);
+  \draw[or,line width=0.8pt] ([shift={(4mm,43mm)}]current page.center) -- ([shift={(45mm,43mm)}]current page.center);
+  \fill[vertclair] ([shift={(0mm,43mm)}]current page.center) ++(0,2mm) -- ++(2mm,-2mm) -- ++(-2mm,-2mm) -- ++(-2mm,2mm) -- cycle;
+  \node[text=gris] at ([yshift=33mm]current page.center) {\itshape\large MG4TECH décerne la présente attestation à};
+  % Nom
+  \node[text=navy] at ([yshift=19mm]current page.center) {\fontsize{40}{44}\selectfont\itshape <<NOM>>};
+  \draw[navy,line width=0.6pt] ([shift={(-95mm,10mm)}]current page.center) -- ([shift={(95mm,10mm)}]current page.center);
+  % Texte
+  \node[text=gris] at ([yshift=3mm]current page.center) {\large pour avoir suivi la formation en ligne};
+  \node[text=navy,text width=235mm] at ([yshift=-5mm]current page.center) {\Large\bfseries «~<<FORMATION>>~»};
+  \node[text=gris] at ([yshift=-13.5mm]current page.center) {\large du <<DEBUT>> au <<FIN>>, soit <<HEURES>>~heures de formation, et réalisé l’évaluation finale.};
+  % Compétences
+  \foreach \x/\t/\d in {-82.5/Word/{documents professionnels}, -27.5/Excel/{calculs et analyse}, 27.5/{PowerPoint \& Canva}/{présentation}, 82.5/Évaluation/{projet final}}{
+    \node[text=gris,text width=50mm] at ([shift={(\x mm,-29mm)}]current page.center) {{\sffamily\small\bfseries\textcolor{vert}{\MakeUppercase{\t}}}\\[0.8mm]{\sffamily\small \d}};
+  }
+  \foreach \x in {-55,0,55}{\draw[or,line width=0.5pt] ([shift={(\x mm,-25mm)}]current page.center) -- ++(0,-8mm);}
+  % Sceau
+  \begin{scope}[shift={($(current page.center)+(0,-63mm)$)}]
+    \fill[vert] (-5.5mm,-10mm) -- (-9mm,-22mm) -- (-5.5mm,-19.5mm) -- (-2.5mm,-22.5mm) -- (-0.5mm,-10mm) -- cycle;
+    \fill[navy] (5.5mm,-10mm) -- (9mm,-22mm) -- (5.5mm,-19.5mm) -- (2.5mm,-22.5mm) -- (0.5mm,-10mm) -- cycle;
+    \foreach \a in {0,12,...,348}{\fill[or] (\a:12.8mm) circle (1.1mm);}
+    \fill[or] (0,0) circle (12.4mm);
+    \fill[navy] (0,0) circle (11.4mm);
+    \draw[or,line width=0.6pt] (0,0) circle (10.3mm);
+    \draw[or,line width=0.4pt] (0,0) circle (6.1mm);
+    \path[decorate,decoration={text along path,text={|\fontsize{4.6}{5}\selectfont\bfseries\color{white}|MG4TECH * FORMATION * MG4TECH * },text align=center,raise=-1.4mm}] (190:8.2mm) arc (190:-370:8.2mm);
+    \node[text=white] at (0,0.9mm) {\fontsize{11}{11}\selectfont\bfseries MG\textcolor{vertclair}{4}};
+    \node[text=white] at (0,-2.7mm) {\fontsize{5}{5}\selectfont\bfseries TECH};
+  \end{scope}
+  % Bas gauche : QR + date
+  \node[anchor=south west,inner sep=0] (qr) at ([shift={(27mm,28mm)}]current page.south west) {\qrcode[height=21mm]{<<QR>>}};
+  \node[text=gris,anchor=north,inner sep=0] at ([yshift=-1.2mm]qr.south) {\sffamily\fontsize{5.5}{6.5}\selectfont Vérifier l’authenticité (WhatsApp)};
+  \node[text=gris,anchor=south west,align=left,inner sep=0] at ([shift={(4mm,0)}]qr.south east) {\small Fait à <<LIEU>>,\\le <<FIN>>\\[1.2mm]\sffamily\footnotesize N°~\textbf{<<NUMERO>>}};
+  % Bas droite : signature
+  \node[text=gris,anchor=south east,align=center] at ([shift={(-27mm,26mm)}]current page.south east) {\small\itshape Le formateur\\[11mm]\rule{58mm}{0.4pt}\\[0.6mm]\textbf{<<FORMATEUR>>}};
+  % Pied
+  \node[text=navy,anchor=south] at ([yshift=15mm]current page.south) {\sffamily\fontsize{6.5}{8}\selectfont\textbf{MG4TECH}~·~<<CONTACT>>};
+\end{tikzpicture}
+\end{document}
